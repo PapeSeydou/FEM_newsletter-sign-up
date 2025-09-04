@@ -1,0 +1,59 @@
+@use 'base';
+@use 'type';
+
+button {
+    background-color: base.$blue-800;
+    padding: 16px 8px;
+    @include type.regular(700);
+    color:white;
+    border-radius: 8px;
+    border:0 solid transparent;
+    transition: box-shadow 0.2s ease-in-out;
+
+    &:hover{
+        background-image: base.$gradient;
+        box-shadow: 0 16px 32px hsla(4, 100%, 67%, 0.5);
+    }
+}
+
+label{
+    @include type.label;
+    
+    .form-label-validation{
+        margin-bottom: 8px;
+    }
+    .form-label {
+        color: base.$blue-800;
+    }
+    .form-error-label{
+        color: base.$red-500;
+    }
+    
+    
+
+    input {
+        @include type.regular;
+        color: base.$blue-800;
+        border: 1px solid base.$grey;
+        border-radius: 8px;
+        padding: 16px 24px;
+        width: 100%;
+
+        &::placeholder{
+            color: base.$grey;
+        }
+
+        /* &:focus{ 
+            border: 1px solid base.$blue-800;
+            outline: none;
+        } */
+        /* To reactivate later. */
+    }
+}
+
+.input-error{
+    outline: none;
+    color: base.$red-500;
+    background-color: base.$red-100;
+    border: 1px solid base.$red-500;
+}

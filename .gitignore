@@ -3,6 +3,7 @@
 *.fig
 *.xd
 newsletter-sign-up-with-success-message-figma/
+jsEvents/
 
 # Dependencies
 /node_modules

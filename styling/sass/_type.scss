@@ -1,0 +1,17 @@
+@mixin heading{
+    font-size: clamp(2.500rem, calc(1.546rem + 4.071vw), 3.500rem);
+    font-weight: 700;
+    line-height: 100%;
+}
+
+@mixin regular ($font-weight: 400){
+    font-size: 1rem;
+    line-height: 150%;
+    font-weight: $font-weight;   
+}
+
+@mixin label{
+    font-size: .75rem;
+    line-height: 150%;
+    font-weight: 700;
+}

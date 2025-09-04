@@ -1,0 +1,169 @@
+@use 'base';
+@use 'type';
+
+.hidden {
+    display: none !important;
+}
+
+body {
+    background-color: base.$blue-700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    padding: 0;
+    margin: 0 auto;
+
+    @media (min-width: base.$viewport-m) {
+        padding: 0 80px;
+    }
+}
+
+.container {
+    background-color: white;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.form-fill {
+    /* Aspects */
+    max-width: 904px;
+    min-height: 100vh;
+
+    @media (min-width: base.$viewport-m) {
+        min-height: auto;
+        padding: 40px;
+        border-radius: 36px;
+    }
+
+    /* Inside */
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @media (min-width: base.$viewport-l) {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+    }
+}
+
+.form-illustration {
+    min-width: 0;
+    width: 100%;
+
+    @media (min-width: base.$viewport-l) {
+        flex: 1 0 50%;
+        align-self: stretch;
+        height: 100%;
+    }
+}
+
+.form-section {
+    /* Layout */
+    padding: 0 24px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media (min-width: base.$viewport-m) {
+        padding: 0;
+    }
+    @media (min-width: base.$viewport-l) {
+        gap: 32px;
+        flex: 1 1 50%
+    }
+
+    /* Fonts */
+    color: base.$blue-800;
+    @include type.regular;
+
+    h1 {
+        @include type.heading;
+    }
+
+    form {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+
+        @media (min-width: base.$viewport-m) {
+            margin-top: 0;
+            gap: 16px;
+        }
+        @media (min-width: base.$viewport-m) {
+            gap: 24px;
+        }
+    }
+
+    .form-label-validation{
+        display: flex;
+        justify-content: space-between;
+    }
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    .icon-list {
+        width: 100%;
+        display: flex;
+        list-style: none;
+        gap: 16px;
+        align-items: start;
+
+        svg {
+            width: 21px;
+            height: 21px;
+        }
+    }
+}
+
+
+
+/* Success Message */
+.form-success{
+    /* Layout */
+    
+    height: 100vh;
+    padding: 150px 24px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Layout Tablet + Desktop */
+    @media (min-width: base.$viewport-m) {
+        height: auto;
+        justify-content: center;
+        gap: 32px;
+        padding: 64px;
+        border-radius: 36px;
+        max-width: 504px;
+    }
+
+    /* Typography */
+    @include type.regular;
+    color: base.$blue-800;
+
+    .success-main{
+        /* Layout */
+        display: flex;
+        flex-direction: column;
+        gap:32px;
+
+        h2{
+            @include type.heading;
+        }
+        
+        .user-id{
+            @include type.regular(700);
+        }
+    }
+}

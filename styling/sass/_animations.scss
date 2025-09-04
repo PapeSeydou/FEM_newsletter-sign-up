@@ -1,0 +1,58 @@
+@use 'base';
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (min-width: base.$viewport-l) {
+    @keyframes fadeOut {
+        0% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateX(-900px);
+        }
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (min-width: base.$viewport-l) {
+    @keyframes fadeIn {
+        0% {
+            opacity: 0;
+            transform: translateX(900px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+.fade-out {
+    animation: fadeOut .7s cubic-bezier(0.70, 0.00, 1, 1) forwards;
+}
+
+
+.fade-in {
+    animation: fadeIn .7s cubic-bezier(0, 0, 0.28, 0.99) forwards;
+}
