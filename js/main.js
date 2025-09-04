@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return null;
     }
 
-    function isPwdValid(tentative) {
+    /* function isPwdValid(tentative) {
         const numRegex = /[0-9]/;
         const upperCaseRegex = /[A-Z]/
         const lowerCaseRegex = /[a-z]/;
@@ -35,13 +35,13 @@ document.addEventListener('DOMContentLoaded', () => {
             hasLowerCase,
             hasSpecialChar
         };
-    }
+    } */
 
-    function formDisplay(emailTentative, pwdTentative) {
+    function formDisplay(emailTentative) {
         const emailErrorLabel = document.querySelector('label[for="email"]').querySelector('.form-error-label');
-        const passwordErrorLabel = document.querySelector('label[for="password"]').querySelector('.form-error-label');
+        /* const passwordErrorLabel = document.querySelector('label[for="password"]').querySelector('.form-error-label'); */
         const emailErrorInput = document.querySelector('input[name="email-address"]');
-        const passwordErrorInput = document.querySelector('input[name="password"]');
+        /* const passwordErrorInput = document.querySelector('input[name="password"]'); */
 
         /* Email Validation Display */
         if (emailTentative) {
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         /* Password Validation Display */
-        let pwdErrorsArray = [];
+       /*  let pwdErrorsArray = [];
 
         if(!pwdTentative.isPwdLong){
             pwdErrorsArray.push("Password must be at least 8 characters long.");
@@ -85,15 +85,21 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             passwordErrorLabel.classList.add('hidden');
             passwordErrorInput.classList.remove('input-error');
-        }
+        } */
 
         /* Returned States */
 
-        if(pwdErrorsArray.length === 0 && emailTentative === null){
+        if(emailTentative === null){
             return true;
         } else {
             return false;
         }
+
+        /* if(pwdErrorsArray.length === 0 && emailTentative === null){
+            return true;
+        } else {
+            return false;
+        } */
     }
 
     const form = document.querySelector('#form')
@@ -103,9 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = Object.fromEntries(formData);
 
         const email = data['email-address'];
-        const password = data['password'];
 
-        if(formDisplay(isEmailValid(email), isPwdValid(password))){
+        if(formDisplay(isEmailValid(email))){
             function fadingAnimationTransition(){
                 document.querySelector('.form-fill').classList.add('hidden');
                 document.querySelector('.form-success').classList.add('fade-in');
